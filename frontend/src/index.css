@@ -1,0 +1,247 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-slate-50 text-gray-900 font-sans antialiased;
+    background-image: 
+      radial-gradient(at 40% 20%, hsla(228, 91%, 97%, 0.8) 0px, transparent 50%),
+      radial-gradient(at 80% 0%, hsla(242, 80%, 97%, 0.6) 0px, transparent 50%),
+      radial-gradient(at 0% 50%, hsla(228, 91%, 97%, 0.5) 0px, transparent 50%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    @apply bg-primary-200 text-primary-900;
+  }
+}
+
+@layer components {
+  /* ── Buttons ── */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-primary-600 px-4 py-2.5 text-sm font-semibold text-white 
+           shadow-sm hover:bg-primary-700 active:bg-primary-800
+           focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 
+           disabled:opacity-50 disabled:cursor-not-allowed 
+           transition-all duration-200 select-none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 
+           shadow-sm hover:bg-gray-50 hover:border-gray-300 active:bg-gray-100
+           focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 
+           disabled:opacity-50 disabled:cursor-not-allowed 
+           transition-all duration-200 select-none;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-2.5 text-sm font-semibold text-white 
+           shadow-sm hover:bg-red-700 active:bg-red-800
+           focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 
+           disabled:opacity-50 disabled:cursor-not-allowed 
+           transition-all duration-200 select-none;
+  }
+
+  /* ── Inputs ── */
+  .input-field {
+    @apply block w-full rounded-xl border border-gray-200 bg-white placeholder-gray-400 
+           text-gray-900 text-sm px-3 py-2.5
+           focus:border-primary-400 focus:ring-2 focus:ring-primary-100 focus:outline-none
+           disabled:bg-gray-50 disabled:text-gray-500 disabled:cursor-not-allowed
+           transition-all duration-200 shadow-sm;
+  }
+
+  .input-field:hover:not(:disabled) {
+    @apply border-gray-300;
+  }
+
+  /* ── Cards ── */
+  .card {
+    @apply bg-white rounded-2xl border border-gray-100 shadow-card overflow-hidden 
+           transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5;
+  }
+
+  .card-flat {
+    @apply bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden;
+  }
+
+  /* ── Section Header ── */
+  .section-header {
+    @apply flex items-center justify-between mb-6;
+  }
+
+  .page-title {
+    @apply text-2xl font-bold text-gray-900 tracking-tight;
+  }
+
+  .page-subtitle {
+    @apply text-sm text-gray-500 mt-1 font-medium;
+  }
+
+  /* ── Badges / Chips ── */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+
+  .badge-green {
+    @apply badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-600/20;
+  }
+
+  .badge-red {
+    @apply badge bg-red-50 text-red-700 ring-1 ring-red-600/20;
+  }
+
+  .badge-orange {
+    @apply badge bg-orange-50 text-orange-700 ring-1 ring-orange-600/20;
+  }
+
+  .badge-blue {
+    @apply badge bg-blue-50 text-blue-700 ring-1 ring-blue-600/20;
+  }
+
+  .badge-purple {
+    @apply badge bg-purple-50 text-purple-700 ring-1 ring-purple-600/20;
+  }
+
+  .badge-gray {
+    @apply badge bg-gray-100 text-gray-600 ring-1 ring-gray-400/20;
+  }
+
+  /* ── Stat Card ── */
+  .stat-card {
+    @apply bg-white rounded-2xl border border-gray-100 p-6 shadow-card 
+           transition-all duration-300 hover:-translate-y-1 hover:shadow-lg relative overflow-hidden;
+  }
+
+  /* ── Sidebar link ── */
+  .nav-link {
+    @apply flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-xl 
+           transition-all duration-200 group;
+  }
+
+  .nav-link-active {
+    @apply nav-link bg-primary-600 text-white shadow-sm shadow-primary-600/30;
+  }
+
+  .nav-link-inactive {
+    @apply nav-link text-gray-500 hover:bg-gray-100 hover:text-gray-900;
+  }
+
+  /* ── Glass Card ── */
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-xl border border-white/60 rounded-2xl shadow-xl;
+  }
+
+  /* ── Table ── */
+  .table-header {
+    @apply px-5 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider;
+  }
+
+  .table-cell {
+    @apply px-5 py-4 whitespace-nowrap text-sm text-gray-700;
+  }
+
+  .table-row {
+    @apply hover:bg-gray-50/80 transition-colors border-b border-gray-50;
+  }
+
+  /* ── Skeleton Loader ── */
+  .skeleton {
+    @apply animate-pulse bg-gray-100 rounded-xl;
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s linear infinite;
+  }
+
+  /* ── Avatar ── */
+  .avatar {
+    @apply rounded-full flex items-center justify-center font-bold text-white select-none flex-shrink-0;
+  }
+
+  .avatar-sm  { @apply avatar w-8 h-8 text-xs; }
+  .avatar-md  { @apply avatar w-10 h-10 text-sm; }
+  .avatar-lg  { @apply avatar w-12 h-12 text-base; }
+  .avatar-xl  { @apply avatar w-16 h-16 text-xl; }
+
+  /* ── Divider ── */
+  .divider {
+    @apply border-t border-gray-100 my-4;
+  }
+
+  /* ── Empty State ── */
+  .empty-state {
+    @apply flex flex-col items-center justify-center text-center py-16 px-6;
+  }
+
+  .empty-icon {
+    @apply w-16 h-16 rounded-2xl flex items-center justify-center mb-4 mx-auto;
+  }
+}
+
+/* ── Custom Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d1d5db transparent;
+}
+
+/* ── Page Transition ── */
+.page-enter {
+  animation: slideUp 0.35s ease-out forwards;
+}
+
+/* ── Shimmer animation ── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ── Floating orb decorations ── */
+.bg-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Glowing ring effect ── */
+.ring-glow {
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+}
+
+/* ── Number input remove arrows ── */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}

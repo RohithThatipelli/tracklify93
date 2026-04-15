@@ -1,0 +1,20 @@
+{
+  "name": "tracklify",
+  "version": "1.0.0",
+  "description": "Tracklify - Full-Stack MERN Freelance Management Platform",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && cd backend && npm install && cd ../frontend && npm install",
+    "dev": "concurrently \"npm run server\" \"npm run client\" --names \"API,WEB\" --prefix-colors \"cyan,magenta\"",
+    "server": "cd backend && npm run dev",
+    "client": "cd frontend && npm start",
+    "build": "cd frontend && npm run build",
+    "start": "concurrently \"npm run server\" \"npm run client\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "keywords": ["mern", "freelance", "invoice", "time-tracking"],
+  "author": "Tracklify",
+  "license": "MIT"
+}
